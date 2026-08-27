@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — RawToDNG</title>
+  <meta name="description" content="Privacy Policy for the RawToDNG Android application.">
+  <meta name="theme-color" content="#121212">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+            dark: {
+              bg: '#0F1117',
+              card: '#181C26',
+              cardBorder: '#272E3D',
+              surface: '#1F2432',
+              textMuted: '#94A3B8'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(24, 28, 38, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-dark-bg text-slate-100 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 glass-card border-b border-dark-cardBorder">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">
+          R
+        </div>
+        <span class="text-lg font-bold tracking-tight text-white">RawTo<span class="text-brand-500">DNG</span></span>
+      </a>
+      <a href="index.html" class="text-sm font-medium text-dark-textMuted hover:text-white transition-colors">
+        ← Back to Home
+      </a>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 flex-grow space-y-8">
+    
+    <div class="border-b border-dark-cardBorder pb-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white">Privacy Policy</h1>
+      <p class="text-sm text-dark-textMuted mt-2">Last updated: August 27, 2026</p>
+    </div>
+
+    <div class="prose prose-invert max-w-none space-y-6 text-slate-300 text-sm sm:text-base leading-relaxed">
+      
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-white">1. Overview & Core Privacy Promise</h2>
+        <p>
+          <strong>RawToDNG</strong> ("we", "our", or "the app") is designed with user privacy as a fundamental principle. 
+          The application is a standalone photo utility designed to batch convert camera RAW image files into Adobe DNG format directly on your Android device.
+        </p>
+        <p class="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-300 font-medium">
+          🔒 <strong>100% Local Processing:</strong> Your photos, metadata, and files NEVER leave your device. All image decoding and DNG packing occur strictly offline on your hardware. We do not operate remote servers for image processing, nor do we upload, copy, or transmit your photos.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-white">2. Information Collection and Use</h2>
+        <p>
+          We do not collect, store, or share personally identifiable information (PII).
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-dark-textMuted">
+          <li><strong class="text-white">Images & Photo Files:</strong> Accessed solely to execute local file conversions requested by you.</li>
+          <li><strong class="text-white">Personal Data:</strong> No accounts, logins, emails, names, or phone numbers are requested or collected.</li>
+          <li><strong class="text-white">Analytics:</strong> We do not track user activities or browsing behavior within the application.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-white">3. Android Permissions & Justifications</h2>
+        <p>To perform its intended functions, RawToDNG requests the following system permissions:</p>
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl bg-dark-card border border-dark-cardBorder">
+            <h4 class="font-semibold text-white">Storage & Media Access (`READ_MEDIA_IMAGES`, `READ_EXTERNAL_STORAGE`)</h4>
+            <p class="text-xs text-dark-textMuted mt-1">Required exclusively to allow you to select RAW photo files from your storage or SD card and save converted DNG files to your device gallery or output folder.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-dark-card border border-dark-cardBorder">
+            <h4 class="font-semibold text-white">Foreground Service (`FOREGROUND_SERVICE_DATA_SYNC`) & Notifications</h4>
+            <p class="text-xs text-dark-textMuted mt-1">Used solely to keep long-running batch conversions active in the background without being prematurely terminated by Android's memory management, and to provide dynamic conversion progress notifications.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-white">4. Third-Party Advertising (Google AdMob)</h2>
+        <p>
+          RawToDNG uses <strong>Google AdMob</strong> to display non-intrusive advertisements that support the ongoing maintenance and development of the app.
+        </p>
+        <p>
+          Google AdMob may collect and process pseudonymous identifiers (such as the Google Advertising ID or Android ID), IP address, and technical device information in accordance with Google's Privacy Policy and Google Play Developer Policies.
+        </p>
+        <p>
+          You can learn more about how Google handles ad data and how you can opt out of personalized ads by visiting:
+          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-brand-400 hover:underline block mt-1">
+            Google Advertising Privacy & Terms →
+          </a>
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-white">5. Children’s Privacy</h2>
+        <p>
+          RawToDNG does not knowingly collect personally identifiable information from children under 13 years of age. If you believe your child has provided personal information, please contact us so we can take appropriate action.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-white">6. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy periodically. Any changes will be posted on this page with an updated revision date.
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-white">7. Contact & Developer Information</h2>
+        <p>
+          If you have questions, feedback, or concerns regarding this Privacy Policy or the app, you can reach out via:
+        </p>
+        <p class="text-dark-textMuted">
+          GitHub: <a href="https://github.com/valhalla94/Raw2Dng" target="_blank" rel="noopener noreferrer" class="text-brand-400 hover:underline">valhalla94/Raw2Dng</a>
+        </p>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-dark-cardBorder bg-dark-bg py-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dark-textMuted">
+      <span>© 2026 RawToDNG by Costa. All rights reserved.</span>
+      <div class="flex gap-4">
+        <a href="index.html" class="hover:text-white transition-colors">Home</a>
+        <a href="app-ads.txt" class="hover:text-white transition-colors font-mono">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

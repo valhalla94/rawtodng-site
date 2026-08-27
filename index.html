@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RawToDNG — Batch Convert Camera RAW to Adobe DNG on Android</title>
+  <meta name="description" content="Fast, private, on-device batch conversion of camera RAW images (Canon, Nikon, Sony, Fujifilm, and more) into universal Adobe DNG format for Android.">
+  <meta name="keywords" content="RawToDNG, RAW to DNG, RAW converter Android, Adobe DNG, Sony ARW, Canon CR2, Nikon NEF, Lightroom mobile">
+  <meta name="theme-color" content="#121212">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:title" content="RawToDNG — RAW to Adobe DNG Converter for Android">
+  <meta property="og:description" content="Convert Sony, Canon, Nikon, and Fujifilm RAW photos to universal Adobe DNG format directly on your Android device.">
+  <meta property="og:type" content="website">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+            dark: {
+              bg: '#0F1117',
+              card: '#181C26',
+              cardBorder: '#272E3D',
+              surface: '#1F2432',
+              textMuted: '#94A3B8'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .gradient-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15), transparent 70%);
+    }
+    .glass-card {
+      background: rgba(24, 28, 38, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-dark-bg text-slate-100 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 glass-card border-b border-dark-cardBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white">RawTo<span class="text-brand-500">DNG</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-dark-textMuted">
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#formats" class="hover:text-white transition-colors">Supported Formats</a>
+        <a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a>
+        <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/valhalla94/Raw2Dng" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-dark-textMuted hover:text-white hover:bg-dark-surface transition-all">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="#download" class="px-4 py-2 rounded-xl text-sm font-medium bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-500/25 transition-all">
+          Get App
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-16 pb-24 overflow-hidden gradient-glow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+            Native Android • 100% On-Device
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            Convert Camera RAW to <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-400 to-indigo-400">Adobe DNG</span> in Seconds
+          </h1>
+
+          <p class="text-lg sm:text-xl text-dark-textMuted max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+            Batch convert camera RAW photos from Sony, Canon, Nikon, Fujifilm, and more into universal Adobe DNG format directly on your Android phone or tablet. Fast, local, and zero quality loss.
+          </p>
+
+          <div id="download" class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="https://play.google.com/store/apps/details?id=com.costa.raw2dng" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold shadow-xl shadow-brand-500/20 hover:scale-[1.02] transition-all">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186c-.366-.35-.61-.884-.61-1.503V3.317c0-.62.244-1.153.61-1.503zm11.233 11.236l2.42 2.42-12.38 7.15c.348.163.74.254 1.154.254.675 0 1.332-.239 1.88-.636l6.926-9.188zm2.42-2.1l-2.42 2.42 6.926-9.188A2.993 2.993 0 0019.882.526c-.414 0-.806.09-1.154.254l-1.466.847-1.002.58zm1.05 1.05l4.316 2.493c.834.482.834 1.267 0 1.75l-4.316 2.493-2.096-3.368 2.096-3.368z"/>
+              </svg>
+              <span>Download on Google Play</span>
+            </a>
+            <a href="#features" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl glass-card text-white hover:bg-dark-surface font-medium transition-all">
+              <span>Explore Features</span>
+              <svg class="w-4 h-4 text-dark-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-8 text-xs text-dark-textMuted">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Zero Cloud Uploads</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Full Lossless Quality</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              <span>Adobe Lightroom Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Mockup -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm">
+            <div class="absolute -inset-1 bg-gradient-to-r from-brand-600 to-indigo-600 rounded-[2.5rem] blur-xl opacity-30 animate-pulse"></div>
+            
+            <div class="relative rounded-[2.2rem] bg-dark-card border border-dark-cardBorder p-5 shadow-2xl space-y-5">
+              <!-- Mock App Header -->
+              <div class="flex items-center justify-between pb-3 border-b border-dark-cardBorder">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                  <span class="text-sm font-semibold text-white">RawToDNG</span>
+                </div>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-400 font-medium">Batch Active</span>
+              </div>
+
+              <!-- Mock Conversion Progress Card -->
+              <div class="p-4 rounded-2xl bg-dark-surface border border-dark-cardBorder text-center space-y-3">
+                <div class="relative w-24 h-24 mx-auto flex items-center justify-center">
+                  <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                    <path class="text-dark-cardBorder" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="text-brand-500" stroke-dasharray="85, 100" stroke-width="3.2" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  </svg>
+                  <span class="absolute text-xl font-bold text-white">85%</span>
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white">Converting 12 of 14 Photos</h4>
+                  <p class="text-xs text-dark-textMuted font-mono mt-0.5">DSC04921_SONY.ARW → .DNG</p>
+                </div>
+              </div>
+
+              <!-- Mock File Preview Grid -->
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-2 rounded-xl bg-dark-surface border border-dark-cardBorder text-center">
+                  <div class="text-xs font-bold text-emerald-400">✓ DNG</div>
+                  <div class="text-[10px] text-dark-textMuted truncate mt-0.5">IMG_001.CR2</div>
+                </div>
+                <div class="p-2 rounded-xl bg-dark-surface border border-dark-cardBorder text-center">
+                  <div class="text-xs font-bold text-emerald-400">✓ DNG</div>
+                  <div class="text-[10px] text-dark-textMuted truncate mt-0.5">DSC_982.NEF</div>
+                </div>
+                <div class="p-2 rounded-xl bg-dark-surface border border-brand-500/40 text-center bg-brand-500/5">
+                  <div class="text-xs font-bold text-brand-400">Syncing...</div>
+                  <div class="text-[10px] text-dark-textMuted truncate mt-0.5">RAW_441.RAF</div>
+                </div>
+              </div>
+
+              <!-- Action Bar -->
+              <div class="pt-1">
+                <div class="w-full py-2.5 rounded-xl bg-brand-600/30 text-brand-300 text-xs font-semibold text-center border border-brand-500/30">
+                  ⚡ Native Zero-Copy Acceleration Active
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 bg-dark-card/50 border-t border-dark-cardBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400">Engineered for Mobile Photographers</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold text-white">Everything You Need for Mobile RAW Workflow</p>
+        <p class="text-dark-textMuted text-base">Built specifically for Android to unlock the full potential of mirrorless and DSLR cameras on the go.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Feature 1 -->
+        <div class="p-6 rounded-2xl glass-card hover:border-brand-500/50 transition-all space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Ultra-Fast Native Performance</h3>
+          <p class="text-sm text-dark-textMuted leading-relaxed">
+            Utilizes hardware acceleration and direct zero-copy file streaming to convert gigabytes of RAW photos with minimal memory overhead and battery impact.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="p-6 rounded-2xl glass-card hover:border-brand-500/50 transition-all space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">100% Private & Offline</h3>
+          <p class="text-sm text-dark-textMuted leading-relaxed">
+            Your images never leave your smartphone. All decoding and DNG packing occurs strictly on-device without internet access or remote servers.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-6 rounded-2xl glass-card hover:border-brand-500/50 transition-all space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Background Batch Conversion</h3>
+          <p class="text-sm text-dark-textMuted leading-relaxed">
+            Queue dozens or hundreds of files at once. Android WorkManager keeps the conversion running smoothly even if you switch apps or lock your screen.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="p-6 rounded-2xl glass-card hover:border-brand-500/50 transition-all space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Lightroom & Snapseed Ready</h3>
+          <p class="text-sm text-dark-textMuted leading-relaxed">
+            Standard Adobe DNG format guarantees immediate compatibility with Lightroom Mobile, Snapseed, Photoshop, and any editing software.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="p-6 rounded-2xl glass-card hover:border-brand-500/50 transition-all space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Full EXIF & Metadata Retention</h3>
+          <p class="text-sm text-dark-textMuted leading-relaxed">
+            Preserves shutter speed, aperture, ISO, focal length, lens profiles, timestamp, and camera model intact in the converted DNG files.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="p-6 rounded-2xl glass-card hover:border-brand-500/50 transition-all space-y-4">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white">Material 3 Modern UI</h3>
+          <p class="text-sm text-dark-textMuted leading-relaxed">
+            Beautiful, accessible dark theme designed with Jetpack Compose, dynamic live status feedback, and full screen reader accessibility.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Supported Formats Section -->
+  <section id="formats" class="py-20 border-t border-dark-cardBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400">Universal Compatibility</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold text-white">Supported Camera Brands & Formats</p>
+        <p class="text-dark-textMuted text-base">RawToDNG supports raw files from all major camera manufacturers.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="p-5 rounded-2xl bg-dark-card border border-dark-cardBorder space-y-2">
+          <div class="text-lg font-bold text-white">Sony</div>
+          <p class="text-xs text-dark-textMuted">Alpha, FX, RX Series</p>
+          <div class="flex gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-brand-500/20 text-brand-300 font-mono text-xs font-semibold">.ARW</span>
+            <span class="px-2.5 py-1 rounded-md bg-dark-surface text-slate-400 font-mono text-xs">.SR2</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-dark-card border border-dark-cardBorder space-y-2">
+          <div class="text-lg font-bold text-white">Canon</div>
+          <p class="text-xs text-dark-textMuted">EOS R, EOS DSLR, Powershot</p>
+          <div class="flex gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-brand-500/20 text-brand-300 font-mono text-xs font-semibold">.CR2</span>
+            <span class="px-2.5 py-1 rounded-md bg-dark-surface text-slate-400 font-mono text-xs">.CR3</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-dark-card border border-dark-cardBorder space-y-2">
+          <div class="text-lg font-bold text-white">Nikon</div>
+          <p class="text-xs text-dark-textMuted">Z Series, D-SLR, Coolpix</p>
+          <div class="flex gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-brand-500/20 text-brand-300 font-mono text-xs font-semibold">.NEF</span>
+            <span class="px-2.5 py-1 rounded-md bg-dark-surface text-slate-400 font-mono text-xs">.NRW</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-dark-card border border-dark-cardBorder space-y-2">
+          <div class="text-lg font-bold text-white">Fujifilm</div>
+          <p class="text-xs text-dark-textMuted">X-Series, GFX Medium Format</p>
+          <div class="flex gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-brand-500/20 text-brand-300 font-mono text-xs font-semibold">.RAF</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-dark-card border border-dark-cardBorder space-y-2">
+          <div class="text-lg font-bold text-white">Panasonic / Lumix</div>
+          <p class="text-xs text-dark-textMuted">S Series, G Series, LX</p>
+          <div class="flex gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-brand-500/20 text-brand-300 font-mono text-xs font-semibold">.RW2</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-dark-card border border-dark-cardBorder space-y-2">
+          <div class="text-lg font-bold text-white">Olympus / OM</div>
+          <p class="text-xs text-dark-textMuted">OM-D, OM System, PEN</p>
+          <div class="flex gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-brand-500/20 text-brand-300 font-mono text-xs font-semibold">.ORF</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-dark-card border border-dark-cardBorder space-y-2">
+          <div class="text-lg font-bold text-white">Pentax / Ricoh</div>
+          <p class="text-xs text-dark-textMuted">K Series, GR Series</p>
+          <div class="flex gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-brand-500/20 text-brand-300 font-mono text-xs font-semibold">.PEF</span>
+            <span class="px-2.5 py-1 rounded-md bg-dark-surface text-slate-400 font-mono text-xs">.DNG</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-dark-card border border-dark-cardBorder space-y-2">
+          <div class="text-lg font-bold text-white">Universal Target</div>
+          <p class="text-xs text-dark-textMuted">Adobe Digital Negative</p>
+          <div class="flex gap-2 pt-2">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">.DNG</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="py-20 bg-dark-card/30 border-t border-dark-cardBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400">Simple 3-Step Process</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold text-white">How RawToDNG Works</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        
+        <div class="p-8 rounded-2xl bg-dark-card border border-dark-cardBorder text-center space-y-4">
+          <div class="w-12 h-12 rounded-full bg-brand-600 text-white font-extrabold text-lg flex items-center justify-center mx-auto shadow-lg shadow-brand-500/30">1</div>
+          <h3 class="text-xl font-bold text-white">Select RAW Files</h3>
+          <p class="text-sm text-dark-textMuted">
+            Pick one or dozens of RAW files from your device storage, SD card, or USB-C camera card reader.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-2xl bg-dark-card border border-dark-cardBorder text-center space-y-4">
+          <div class="w-12 h-12 rounded-full bg-brand-600 text-white font-extrabold text-lg flex items-center justify-center mx-auto shadow-lg shadow-brand-500/30">2</div>
+          <h3 class="text-xl font-bold text-white">One-Tap Conversion</h3>
+          <p class="text-sm text-dark-textMuted">
+            Tap Convert. The app decodes and wraps each RAW file into universal Adobe DNG with native speed.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-2xl bg-dark-card border border-dark-cardBorder text-center space-y-4">
+          <div class="w-12 h-12 rounded-full bg-emerald-600 text-white font-extrabold text-lg flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/30">3</div>
+          <h3 class="text-xl font-bold text-white">Edit in Lightroom</h3>
+          <p class="text-sm text-dark-textMuted">
+            Save directly to your Gallery or share instantly into Adobe Lightroom, Snapseed, or cloud backup.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-dark-cardBorder bg-dark-bg py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold text-sm">
+            R
+          </div>
+          <span class="text-sm text-dark-textMuted">© 2026 RawToDNG by Costa. All rights reserved.</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-sm text-dark-textMuted">
+          <a href="privacy.html" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="app-ads.txt" class="hover:text-white transition-colors font-mono text-xs">app-ads.txt</a>
+          <a href="https://github.com/valhalla94/Raw2Dng" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub Repository</a>
+          <a href="https://play.google.com/store/apps/details?id=com.costa.raw2dng" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Google Play</a>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
